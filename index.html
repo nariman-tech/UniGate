@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unigate — Study in Europe</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap');
+  body { font-family: 'Inter', system-ui, sans-serif; }
+  .logo-font { font-family: 'Space Grotesk', sans-serif; }
+  .hero-bg { background: radial-gradient(circle at 20% 20%, #14251f 0%, #0a0a0a 55%); }
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 8px; }
+</style>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-zinc-950 text-zinc-100 min-h-screen">
+
+  <!-- Navbar -->
+  <nav class="fixed top-0 left-0 right-0 bg-zinc-950/90 backdrop-blur-md border-b border-zinc-800 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="#" id="brand-link" class="flex items-center gap-2">
+        <span class="text-2xl">📚</span>
+        <span class="logo-font text-2xl font-bold tracking-tight">Unigate</span>
+      </a>
+      <button id="browse-link" class="px-6 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-black font-semibold rounded-full text-sm transition">
+        Browse universities
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <div class="hero-bg pt-32 pb-16">
+    <div class="max-w-4xl mx-auto px-6 text-center">
+      <h1 class="logo-font text-5xl md:text-6xl font-bold tracking-tight mb-4">Study in Europe</h1>
+      <p class="text-2xl md:text-3xl text-emerald-400 font-semibold tracking-tight">One click. Full checklist.</p>
+      <p class="mt-6 text-lg text-zinc-400 max-w-xl mx-auto">
+        Pick a country, pick a university, and see exactly what it asks for — no more digging through embassy PDFs.
+      </p>
+      <button id="hero-cta" class="mt-10 px-10 py-4 bg-emerald-500 hover:bg-emerald-400 text-black font-semibold text-base rounded-full transition">
+        Browse all universities ↓
+      </button>
+    </div>
+  </div>
+
+  <!-- Browse Section -->
+  <div id="browse" class="max-w-7xl mx-auto px-6 py-16">
+
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+      <div>
+        <h2 class="logo-font text-3xl md:text-4xl font-bold tracking-tight">Browse Europe</h2>
+        <p class="text-zinc-400 mt-1" id="stats-line"></p>
+      </div>
+      <div class="search-wrap">
+        <input id="search-input" type="text" autocomplete="off" placeholder="Search university or program…"
+               class="bg-zinc-900 border border-zinc-700 focus:border-emerald-400 px-5 py-3 rounded-full text-sm w-full md:w-80 outline-none text-zinc-100 placeholder-zinc-500">
+        <div id="search-dropdown" class="search-dropdown hidden"></div>
+      </div>
+    </div>
+
+    <div id="country-tabs" class="flex gap-2 overflow-x-auto pb-3 mb-6 border-b border-zinc-800"></div>
+
+    <section id="general-requirements" class="mb-8"></section>
+
+    <div id="universities-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+  </div>
+
+  <footer class="border-t border-zinc-800 py-8">
+    <div class="max-w-7xl mx-auto px-6 text-sm text-zinc-500">
+      Sample data for illustration — always confirm current requirements on the official university or embassy page before applying.
+    </div>
+  </footer>
+
+  <!-- Modal -->
+  <div id="modal" class="hidden fixed inset-0 bg-black/90 flex items-center justify-center z-[100] p-4 md:p-8">
+    <div class="bg-zinc-900 border border-zinc-800 rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-hidden shadow-2xl">
+      <div class="p-6 md:p-8 border-b border-zinc-800 flex justify-between items-start gap-4">
+        <div>
+          <p id="modal-country" class="text-emerald-400 text-xs font-mono tracking-wider uppercase mb-1"></p>
+          <h2 id="modal-name" class="logo-font text-2xl md:text-3xl font-bold"></h2>
+          <p id="modal-program" class="text-zinc-400 text-sm mt-1"></p>
+        </div>
+        <button id="modal-close" class="text-3xl text-zinc-500 hover:text-white leading-none">✕</button>
+      </div>
+      <div id="modal-content" class="p-6 md:p-8 overflow-auto max-h-[calc(90vh-140px)] space-y-5"></div>
+      <div class="p-5 border-t border-zinc-800">
+        <button id="copy-checklist-btn" class="w-full bg-white text-black font-semibold py-3 rounded-2xl hover:bg-zinc-200 transition text-sm">
+          📋 Copy checklist to clipboard
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
